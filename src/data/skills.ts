@@ -1,12 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import {
-  Code2,
-  Server,
-  Database,
-  Wrench,
-  Users,
-  Sparkles
-} from 'lucide-react'
+import { Code2, Server, Database, Wrench, Sparkles } from 'lucide-react'
 
 export interface SkillCategory {
   id: string
@@ -21,72 +14,69 @@ export const skillCategories: SkillCategory[] = [
     title: 'Frontend',
     icon: Code2,
     skills: [
-      'React',
+      'React 19',
       'TypeScript',
-      'JavaScript',
-      'HTML5',
-      'CSS3',
-      'Tailwind CSS',
-      'Bootstrap'
-    ]
+      'JavaScript (ES6+)',
+      'HTML5 & CSS3',
+      'Tailwind CSS 4',
+      'HTMX',
+      'Alpine.js',
+      'TanStack Query',
+    ],
   },
   {
     id: 'backend',
-    title: 'Backend',
+    title: 'Backend & APIs',
     icon: Server,
     skills: [
       'Python',
       'Flask',
+      'Django / DRF',
       'Node.js',
-      'REST APIs'
-    ]
+      'Express',
+      'REST APIs',
+      'OpenAPI / Swagger',
+      'JWT & Idempotencia',
+    ],
   },
   {
     id: 'databases',
-    title: 'Bases de Datos',
+    title: 'Bases de Datos & ORM',
     icon: Database,
     skills: [
-      'MySQL',
       'PostgreSQL',
-      'MongoDB',
-      'SQLite',
-      'Supabase'
-    ]
+      'Supabase (RLS / Edge)',
+      'SQLite (WAL)',
+      'MySQL',
+      'SQLAlchemy',
+      'Prisma ORM',
+    ],
   },
   {
-    id: 'tools',
-    title: 'Herramientas',
+    id: 'devops-testing',
+    title: 'Testing & DevOps',
     icon: Wrench,
     skills: [
-      'Git',
-      'GitHub',
-      'VS Code',
+      'Pytest',
+      'Vitest',
+      'Docker & Compose',
+      'Git & GitHub',
+      'GitHub Actions (CI/CD)',
       'Vite',
       'Vercel',
-      'npm'
-    ]
+    ],
   },
   {
-    id: 'methodologies',
-    title: 'Metodologías',
-    icon: Users,
-    skills: [
-      'Scrum',
-      'Agile',
-      'Kanban',
-      'CI/CD'
-    ]
-  },
-  {
-    id: 'other',
-    title: 'Otros',
+    id: 'ai-automation',
+    title: 'IA & Automatización',
     icon: Sparkles,
     skills: [
+      'Groq (GPT-OSS / LLaMA)',
       'Prompt Engineering',
-      'Inteligencia Artificial',
-      'Groq',
-      'VBA',
-      'Active Directory'
-    ]
-  }
+      'Resend API',
+      'ReportLab / fpdf2',
+      'openpyxl',
+      'Active Directory',
+    ],
+  },
 ]

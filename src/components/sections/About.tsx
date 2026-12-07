@@ -1,130 +1,162 @@
-import { motion } from 'framer-motion'
-import { Briefcase, GraduationCap, Award, Calendar } from 'lucide-react'
-import { Card, Badge } from '../ui'
-
-const highlights = [
-  {
-    icon: Calendar,
-    title: '+10 años',
-    description: 'de experiencia en el área de tecnología'
-  },
-  {
-    icon: Briefcase,
-    title: 'Seguros Alfa',
-    description: 'Analista de Accesos (2022-Actual)'
-  },
-  {
-    icon: GraduationCap,
-    title: 'Ing. de Software',
-    description: 'Graduado · Politécnico Grancolombiano'
-  },
-  {
-    icon: Award,
-    title: 'Certificaciones',
-    description: 'Git, IA, Prompt Engineering'
-  }
-]
-
-const certifications = [
-  'Front-End Developer',
-  'Git y GitHub',
-  'Inteligencia Artificial',
-  'Prompt Engineering'
-]
+import { Award, Briefcase, GraduationCap, Languages } from 'lucide-react'
+import { Badge, Card, SectionHeader } from '@/components/ui'
+import { profile } from '@/data/profile'
 
 export function About() {
   return (
-    <section id="about" className="py-24 relative">
-      <div className="container mx-auto px-6">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-4">
-            <span className="gradient-text">Sobre Mí</span>
-          </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
-            Conoce más sobre mi trayectoria profesional y formación
-          </p>
-        </motion.div>
+    <section id="about" className="py-20 sm:py-24 border-b border-[var(--color-border)]">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeader
+          index="01"
+          eyebrow="Sobre mí"
+          title="Trayectoria, impacto y formación"
+          description="Ingeniero de Software graduado en Bogotá con foco en arquitectura práctica, automatización y productos en producción."
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* About Text */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <Card hover={false} className="h-full bg-dark-800/30 border-slate-800">
-              <h3 className="text-2xl font-semibold text-slate-100 mb-6 flex items-center gap-2">
-                Mi Historia
+        {/* Bento Grid Editorial */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 reveal-on-scroll">
+          {/* Bloque Narrativa Principal */}
+          <Card hover={false} className="md:col-span-7 flex flex-col justify-between gap-6">
+            <div>
+              <h3 className="text-xl font-bold text-[var(--color-ink)] mb-4">
+                De la infraestructura al desarrollo Full Stack
               </h3>
-              <div className="space-y-4 text-slate-300 leading-relaxed">
+              <div className="space-y-3.5 text-sm sm:text-base text-[var(--color-ink-secondary)] leading-relaxed">
                 <p>
-                  Soy un <span className="text-emerald-400 font-medium font-mono">Software Developer</span> con
-                  más de 10 años de experiencia en el área de tecnología. Actualmente trabajo en
-                  <span className="text-sky-400 font-medium"> Seguros Alfa</span> como Analista de Accesos,
-                  donde diseñé y desarrollé <span className="text-sky-400 font-medium">HAGA+</span>, una
-                  herramienta que redujo errores manuales en 95% y tiempos operativos en 40%.
+                  Cuento con más de 10 años en tecnología y más de 4 años desarrollando aplicaciones
+                  web y automatizaciones para operación real. En{' '}
+                  <strong className="text-[var(--color-ink)] font-semibold">Seguros Alfa</strong>{' '}
+                  diseñé y puse en producción{' '}
+                  <strong className="text-[var(--color-ink)] font-semibold">HAGA+</strong>,
+                  galardonada con el reconocimiento presidencial{' '}
+                  <span className="text-[var(--color-accent)] font-medium">
+                    «Somos Innovadores» (2026)
+                  </span>{' '}
+                  al reducir errores manuales en un 95% y tiempos operativos en 40%.
                 </p>
                 <p>
-                  Mi carrera incluye experiencia en <span className="text-sky-400 font-medium">Juriscoop</span> (2018-2022),
-                  donde construí dashboards con React y Node.js, y automaticé procesos críticos con Python.
-                  Soy graduado de <span className="text-emerald-400 font-medium">Ingeniería de Software</span> en
-                  el Politécnico Grancolombiano.
-                </p>
-                <p>
-                  Me especializo en desarrollo frontend y full stack, automatización de procesos y
-                  creación de herramientas internas de alto impacto. Mi proyecto personal
-                  <span className="text-sky-400 font-medium"> Strimo</span> es un SaaS con IA para
-                  gestión de suscripciones compartidas.
+                  Previamente en{' '}
+                  <strong className="text-[var(--color-ink)] font-semibold">
+                    Cooperativa Juriscoop
+                  </strong>{' '}
+                  (2018–2022) construí dashboards internos en React, migré aplicaciones heredadas a
+                  MySQL y automaticé respaldos críticos con Python.
                 </p>
               </div>
+            </div>
 
-              {/* Certifications */}
-              <div className="mt-8">
-                <h4 className="text-lg font-semibold text-slate-200 mb-4">
-                  Certificaciones Platzi
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {certifications.map((cert) => (
-                    <Badge key={cert} variant="gradient">
-                      {cert}
-                    </Badge>
-                  ))}
-                </div>
+            <div className="pt-4 border-t border-[var(--color-border)]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--color-ink-muted)] mb-3">
+                <Award size={14} className="text-[var(--color-accent)]" aria-hidden="true" />
+                <span>Certificaciones</span>
               </div>
-            </Card>
-          </motion.div>
+              <div className="flex flex-wrap gap-2">
+                {profile.certifications.map((cert) => (
+                  <Badge key={cert}>{cert}</Badge>
+                ))}
+              </div>
+            </div>
+          </Card>
 
-          {/* Highlights Grid */}
-          <div className="grid sm:grid-cols-2 gap-4">
-            {highlights.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Card className="text-center h-full hover:border-emerald-500/30 group">
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-r from-emerald-500/10 to-sky-500/10 mb-4 group-hover:from-emerald-500/20 group-hover:to-sky-500/20 transition-all">
-                    <item.icon className="text-emerald-400 group-hover:scale-110 transition-transform duration-300" size={28} />
-                  </div>
-                  <h4 className="text-xl font-semibold text-slate-100 mb-2">
-                    {item.title}
-                  </h4>
-                  <p className="text-slate-400 text-sm">
-                    {item.description}
+          {/* Bloque de Métricas Clave (2x2) */}
+          <div className="md:col-span-5 grid grid-cols-2 gap-4">
+            {profile.bentoMetrics.map((metric) => (
+              <Card key={metric.label} className="flex flex-col justify-between p-5">
+                <span className="tabular-nums-mono text-2xl sm:text-3xl font-bold text-[var(--color-accent)]">
+                  {metric.value}
+                </span>
+                <div className="mt-4">
+                  <p className="text-sm font-semibold text-[var(--color-ink)]">{metric.label}</p>
+                  <p className="text-xs text-[var(--color-ink-muted)] mt-1 leading-snug">
+                    {metric.detail}
                   </p>
-                </Card>
-              </motion.div>
+                </div>
+              </Card>
             ))}
           </div>
+
+          {/* Experiencia Laboral */}
+          <Card hover={false} className="md:col-span-7">
+            <div className="flex items-center gap-2.5 mb-5">
+              <Briefcase size={18} className="text-[var(--color-accent)]" aria-hidden="true" />
+              <h3 className="text-lg font-bold text-[var(--color-ink)]">
+                Experiencia Profesional
+              </h3>
+            </div>
+            <div className="space-y-5 divide-y divide-[var(--color-border)]">
+              {profile.experience.map((exp, idx) => (
+                <div key={exp.company} className={idx > 0 ? 'pt-5' : ''}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                    <h4 className="font-semibold text-[var(--color-ink)]">{exp.company}</h4>
+                    <span className="font-mono text-xs text-[var(--color-ink-muted)]">
+                      {exp.location}
+                    </span>
+                  </div>
+                  <ul className="space-y-1 mb-2.5">
+                    {exp.roles.map((role) => (
+                      <li
+                        key={role.title}
+                        className="flex flex-wrap items-baseline justify-between gap-2 text-xs sm:text-sm"
+                      >
+                        <span className="text-[var(--color-ink-secondary)] font-medium">
+                          {role.title}
+                        </span>
+                        <span className="tabular-nums-mono text-xs text-[var(--color-ink-muted)]">
+                          {role.period}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+                    {exp.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          {/* Educación e Idiomas */}
+          <Card hover={false} className="md:col-span-5 flex flex-col justify-between gap-6">
+            <div>
+              <div className="flex items-center gap-2.5 mb-5">
+                <GraduationCap
+                  size={18}
+                  className="text-[var(--color-accent)]"
+                  aria-hidden="true"
+                />
+                <h3 className="text-lg font-bold text-[var(--color-ink)]">Formación</h3>
+              </div>
+              <div className="space-y-4">
+                {profile.education.map((edu) => (
+                  <div key={edu.degree} className="border-l-2 border-[var(--color-accent)] pl-3.5">
+                    <p className="text-sm font-semibold text-[var(--color-ink)]">{edu.degree}</p>
+                    <p className="text-xs text-[var(--color-ink-secondary)]">{edu.institution}</p>
+                    <p className="tabular-nums-mono text-xs text-[var(--color-ink-muted)] mt-0.5">
+                      {edu.period}
+                    </p>
+                    {edu.extra && (
+                      <p className="text-xs text-[var(--color-ink-secondary)] mt-1">{edu.extra}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[var(--color-border)]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--color-ink-muted)] mb-3">
+                <Languages size={14} className="text-[var(--color-accent)]" aria-hidden="true" />
+                <span>Idiomas</span>
+              </div>
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+                {profile.languages.map((lang) => (
+                  <li key={lang.name} className="flex items-baseline gap-1.5">
+                    <span className="font-semibold text-[var(--color-ink)]">{lang.name}:</span>
+                    <span className="text-[var(--color-ink-muted)]">{lang.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Card>
         </div>
       </div>
     </section>

@@ -1,0 +1,24 @@
+# Cristian Camilo Sabogal López
+
+> Ingeniero de Software graduado (Politécnico Grancolombiano, nov. 2026) y Desarrollador Full Stack en Bogotá, Colombia (UTC-5). +10 años de trayectoria en tecnología y +4 años diseñando aplicaciones web, APIs REST, automatizaciones e integraciones de IA en producción.
+
+## Contacto y Enlaces
+- Web: https://csabogal.github.io/
+- Correo: camilo.sabogal@hotmail.com
+- LinkedIn: https://www.linkedin.com/in/ccsabogal/
+- GitHub: https://github.com/csabogal
+- CV PDF Público: https://csabogal.github.io/cv/CV-Cristian-Camilo-Sabogal.pdf
+
+## Experiencia Profesional
+- **Seguros Alfa** — Analista de Accesos (may. 2025 – Actual, contrato directo; nov. 2022 – abr. 2025 vía Linexperts). Diseñó y puso en producción **HAGA+** (galardón *Somos Innovadores 2026*, -95% errores manuales, -40% tiempos operativos) y **Agenda de Compensación**.
+- **Cooperativa Juriscoop** — Analista de Tecnología (2018 – 2022). Dashboards internos en React/Node.js, migración de aplicación legacy a MySQL y automatización de respaldos en Python.
+
+## Proyectos Destacados
+1. **HAGA+ (v2.10.0):** Plataforma interna Full Stack en Python, Flask, SQLite (WAL + 9 índices), HTMX, Alpine.js y Tailwind CSS 4. Incluye Auditorías CORE contra Directorio Activo (10 aplicativos), Tracker Kanban, Command Palette (`Ctrl+K`), generación de cartas PDF (`fpdf2`, 23 plantillas), operación 100% offline y 177 pruebas automatizadas en Pytest.
+2. **Strimo (v2.2.0):** SaaS multi-tenant en producción (https://strimoapp.site/) para suscripciones compartidas. React 19, TypeScript, Supabase (PostgreSQL, RLS, Auth, Storage, 4 Edge Functions), Groq AI (onboarding en 1 clic desde texto libre y recordatorios con tono adaptativo), página pública `/pagar/:token` con Bre-B y código QR, correos transaccionales vía Resend, idempotencia SHA-256 y suite de pruebas en Vitest.
+3. **Pasarela de Pagos Full Stack:** Checkout en React/TypeScript/Tailwind conectado a API REST en Django + Django REST Framework con SimpleJWT, PostgreSQL, Docker Compose, documentación OpenAPI/Swagger y Pytest. Implementa enmascarado PCI (sin almacenar CVV), validación Luhn (VISA/Mastercard/Diners), cálculo financiero con `Decimal` (comisión + IVA + retención) e idempotencia (`Idempotency-Key` + `409 Conflict`).
+4. **Agenda de Compensación:** Aplicación web 100% offline en Python, Flask, SQLAlchemy, SQLite, HTMX y Tailwind CSS 4 (Lumina 2.0 Light/Dark) para cálculo automatizado de ausencias, festivos y compensación laboral semanal con exportación a Excel (`.xlsx`), PDF (`.pdf`) e iCalendar (`.ics`).
+
+## Formación e Idiomas
+- **Ingeniería de Software** — Politécnico Grancolombiano (2020 – nov. 2026) · Diplomado en Ciencias de la Computación.
+- **Idiomas:** Español (Nativo), Inglés (B2 — Intermedio Alto), Portugués (Básico).

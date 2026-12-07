@@ -2,25 +2,28 @@ import { type ReactNode } from 'react'
 
 interface BadgeProps {
   children: ReactNode
-  variant?: 'default' | 'outline' | 'gradient'
+  variant?: 'default' | 'outline' | 'accent'
   className?: string
 }
 
 const variants = {
-  default: 'bg-dark-700/80 text-slate-300',
-  outline: 'border border-slate-600 text-slate-300',
-  gradient: 'bg-gradient-to-r from-emerald-500/10 to-sky-500/10 text-emerald-400 border border-emerald-500/20'
+  default:
+    'bg-[var(--color-surface-elevated)] text-[var(--color-ink-secondary)] border border-[var(--color-border)]',
+  outline: 'border border-[var(--color-border)] text-[var(--color-ink-secondary)]',
+  accent:
+    'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/30',
 }
 
 export function Badge({ children, variant = 'default', className = '' }: BadgeProps) {
   return (
     <span
-      className={`
-        inline-flex items-center px-3 py-1
-        text-sm font-medium rounded-full
-        ${variants[variant]}
-        ${className}
-      `}
+      className={[
+        'inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md font-mono',
+        variants[variant],
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {children}
     </span>

@@ -1,5 +1,4 @@
 import { type ReactNode } from 'react'
-import { motion } from 'framer-motion'
 
 interface CardProps {
   children: ReactNode
@@ -9,18 +8,16 @@ interface CardProps {
 
 export function Card({ children, className = '', hover = true }: CardProps) {
   return (
-    <motion.div
-      className={`
-        glass rounded-2xl p-6
-        ${hover ? 'hover:border-emerald-500/30 glow-hover transition-all duration-300' : ''}
-        ${className}
-      `}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5 }}
+    <div
+      className={[
+        'rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6',
+        hover ? 'transition-colors duration-200 hover:border-[var(--color-accent)]' : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

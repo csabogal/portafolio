@@ -26,4 +26,13 @@ dist-ssr
 # Archivos de apoyo
 /cv/*.tex
 /cv/*.pdf
+/cv/postulaciones/
+/cv/*.synctex.gz
+/cv/Firma.html
+/cv/MANUAL_BUSQUEDA_EMPLEO.html
+/cv/MANUAL_DE_USO_CV.html
+.opencode/
+.claudeignore
+.codebase-memory/
+graphify-out/
 CLAUDE.md

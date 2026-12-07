@@ -1,57 +1,33 @@
-import { motion } from 'framer-motion'
-import { skillCategories } from '../../data/skills'
-import { Card, Badge } from '../ui'
+import { Badge, Card, SectionHeader } from '@/components/ui'
+import { skillCategories } from '@/data/skills'
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 relative">
-      <div className="container mx-auto px-6">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-4">
-            <span className="gradient-text">Habilidades Técnicas</span>
-          </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
-            Tecnologías y herramientas que utilizo para crear soluciones digitales
-          </p>
-        </motion.div>
+    <section id="skills" className="py-20 sm:py-24 border-b border-[var(--color-border)]">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeader
+          index="03"
+          eyebrow="Habilidades"
+          title="Stack técnico y herramientas"
+          description="Herramientas con las que trabajo a diario en producción, desde el modelo de datos hasta la interfaz."
+        />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => (
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <Card className="h-full hover:border-emerald-500/30">
-                <div className="flex items-center gap-4 mb-5">
-                  <div className="p-3 rounded-xl bg-gradient-to-r from-emerald-500/10 to-sky-500/10">
-                    <category.icon className="text-emerald-400" size={24} />
-                  </div>
-                  <h3 className="text-xl font-semibold text-slate-100">
-                    {category.title}
-                  </h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal-on-scroll">
+          {skillCategories.map((category) => (
+            <Card key={category.id} className="flex flex-col gap-4">
+              <div className="flex items-center gap-3 border-b border-[var(--color-border)] pb-3.5">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+                  <category.icon size={20} aria-hidden="true" />
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <motion.div
-                      key={skill}
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Badge className="hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors cursor-default">{skill}</Badge>
-                    </motion.div>
-                  ))}
-                </div>
-              </Card>
-            </motion.div>
+                <h3 className="text-lg font-bold text-[var(--color-ink)]">{category.title}</h3>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <Badge key={skill}>{skill}</Badge>
+                ))}
+              </div>
+            </Card>
           ))}
         </div>
       </div>

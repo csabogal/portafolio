@@ -1,132 +1,139 @@
-import { motion } from 'framer-motion'
-import { Mail, Linkedin, Github, MapPin, Phone, Send } from 'lucide-react'
-import { Card, Button } from '../ui'
+import { useState } from 'react'
+import { Check, Copy, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { Button, Card, SectionHeader } from '@/components/ui'
+import { profile } from '@/data/profile'
 
-const contactInfo = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'camilo.sabogal@hotmail.com',
-    href: 'mailto:camilo.sabogal@hotmail.com'
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/ccsabogal',
-    href: 'https://www.linkedin.com/in/ccsabogal/'
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: 'github.com/csabogal',
-    href: 'https://github.com/csabogal'
-  },
-  {
-    icon: Phone,
-    label: 'Teléfono',
-    value: '+57 319 528 3936',
-    href: 'tel:+573195283936'
-  },
-  {
-    icon: MapPin,
-    label: 'Ubicación',
-    value: 'Bogotá, Colombia',
-    href: null
-  }
-]
+const contactIcons = {
+  email: Mail,
+  linkedin: Linkedin,
+  github: Github,
+} as const
 
 export function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    } catch {
+      setCopied(false)
+    }
+  }
+
   return (
-    <section id="contact" className="py-24 relative">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-gradient-to-t from-emerald-500/5 to-transparent" />
+    <section id="contact" className="py-20 sm:py-24">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeader
+          index="04"
+          eyebrow="Contacto"
+          title="Contacto directo"
+          description="Abierto a oportunidades como Ingeniero de Software / Desarrollador Full Stack (remoto o Bogotá)."
+        />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-4xl font-bold mb-4">
-            <span className="gradient-text">Contacto</span>
-          </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
-            Estoy abierto a nuevas oportunidades como Desarrollador Front-End o Full-Stack.
-            <br />
-            ¡No dudes en contactarme!
-          </p>
-        </motion.div>
+        <Card hover={false} className="p-6 sm:p-8 reveal-on-scroll">
+          <div className="grid md:grid-cols-12 gap-8 items-start">
+            {/* Canales directos */}
+            <div className="md:col-span-7 space-y-3">
+              <h3 className="text-xl font-bold text-[var(--color-ink)] mb-4">
+                Canales directos
+              </h3>
 
-        <div className="max-w-4xl mx-auto">
-          <Card hover={false} className="bg-dark-800/20 border-slate-800">
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Contact Info */}
-              <div>
-                <h3 className="text-2xl font-semibold text-slate-100 mb-6">
-                  Información de contacto
-                </h3>
-                <div className="space-y-4">
-                  {contactInfo.map((item) => (
-                    <motion.div
-                      key={item.label}
-                      className="flex items-center gap-4"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5 }}
+              <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+                {profile.socialLinks.map((item) => {
+                  const Icon = contactIcons[item.id]
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                      className="flex items-center justify-between gap-4 py-3.5 min-h-[52px] group hover:bg-[var(--color-surface-elevated)] px-2 -mx-2 rounded-lg transition-colors"
                     >
-                      <div className="p-3 rounded-xl bg-gradient-to-r from-emerald-500/10 to-sky-500/10">
-                        <item.icon className="text-emerald-400" size={20} />
-                      </div>
-                      <div>
-                        <p className="text-slate-500 text-sm">{item.label}</p>
-                        {item.href ? (
-                          <a
-                            href={item.href}
-                            target={item.href.startsWith('http') ? '_blank' : undefined}
-                            rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                            className="text-slate-200 hover:text-emerald-400 transition-colors"
-                          >
-                            {item.value}
-                          </a>
-                        ) : (
-                          <p className="text-slate-200">{item.value}</p>
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
+                      <span className="flex items-center gap-3 min-w-0">
+                        <Icon
+                          size={18}
+                          className="text-[var(--color-accent)] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-ink-muted)] w-20 shrink-0">
+                          {item.label}
+                        </span>
+                        <span className="text-sm sm:text-base font-medium text-[var(--color-ink)] truncate group-hover:text-[var(--color-accent)] transition-colors">
+                          {item.value}
+                        </span>
+                      </span>
+                    </a>
+                  )
+                })}
+
+                <div className="flex items-center gap-3 py-3.5 min-h-[52px] px-2 -mx-2">
+                  <MapPin
+                    size={18}
+                    className="text-[var(--color-accent)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-ink-muted)] w-20 shrink-0">
+                    Ubicación
+                  </span>
+                  <span className="text-sm sm:text-base font-medium text-[var(--color-ink)]">
+                    {profile.location}
+                  </span>
                 </div>
               </div>
+            </div>
 
-              {/* CTA */}
-              <div className="flex flex-col justify-center items-center text-center p-8 rounded-xl bg-gradient-to-br from-emerald-500/5 to-sky-500/5 border border-emerald-500/20">
-                <motion.div
-                  className="w-20 h-20 rounded-full bg-gradient-to-r from-emerald-500 to-sky-500 flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/20"
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <Send className="text-white" size={32} />
-                </motion.div>
-                <h4 className="text-xl font-semibold text-slate-100 mb-3">
-                  ¿Tienes un proyecto en mente?
-                </h4>
-                <p className="text-slate-400 mb-6">
-                  Me encantaría escuchar sobre tu próximo proyecto y cómo puedo ayudarte a hacerlo realidad.
+            <div className="md:col-span-5 md:border-l md:border-[var(--color-border)] md:pl-8 flex flex-col justify-between gap-5">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)] mb-2">
+                  Respuesta rápida
                 </p>
+                <h4 className="text-xl font-bold text-[var(--color-ink)] mb-2">
+                  ¿Tienes una vacante o un proyecto en mente?
+                </h4>
+                <p className="text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+                  Copia mi correo en un clic, escríbeme directo o descarga mi Hoja de Vida en PDF.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3">
                 <Button
-                  href="mailto:camilo.sabogal@hotmail.com?subject=Oportunidad%20de%20Proyecto"
-                  size="lg"
-                  className="shadow-emerald-500/20"
+                  type="button"
+                  onClick={() => void handleCopyEmail()}
+                  className="w-full"
                 >
-                  <Mail size={20} />
-                  Enviar mensaje
+                  {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+                  <span>{copied ? 'Correo copiado al portapapeles' : 'Copiar correo'}</span>
                 </Button>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    href={`mailto:${profile.email}?subject=Oportunidad%20Profesional`}
+                    variant="secondary"
+                    className="w-full"
+                  >
+                    <Mail size={16} aria-hidden="true" />
+                    <span>Escribir</span>
+                  </Button>
+                  <Button
+                    href={profile.cvPublicUrl}
+                    download={profile.cvDownloadName}
+                    variant="secondary"
+                    className="w-full"
+                  >
+                    <Download size={16} aria-hidden="true" />
+                    <span>CV PDF</span>
+                  </Button>
+                </div>
+
+                <p className="sr-only" aria-live="polite">
+                  {copied ? `Correo ${profile.email} copiado al portapapeles` : ''}
+                </p>
               </div>
             </div>
-          </Card>
-        </div>
+          </div>
+        </Card>
       </div>
     </section>
   )

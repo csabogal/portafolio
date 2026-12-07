@@ -1,39 +1,52 @@
-import { Github, Linkedin, Mail, Heart } from 'lucide-react'
+import { FileText, Github, Linkedin, Mail } from 'lucide-react'
+import { profile } from '@/data/profile'
 
-const socialLinks = [
-  { icon: Github, href: 'https://github.com/csabogal', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/ccsabogal/', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:camilo.sabogal@hotmail.com', label: 'Email' }
-]
+const iconMap = {
+  github: Github,
+  linkedin: Linkedin,
+  email: Mail,
+} as const
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="py-8 border-t border-slate-800">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            {socialLinks.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-500 hover:text-violet-400 transition-colors"
-                aria-label={label}
-              >
-                <Icon size={20} />
-              </a>
-            ))}
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-10">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-2">
+            {profile.socialLinks.map((link) => {
+              const Icon = iconMap[link.id]
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  aria-label={link.label}
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-elevated)] transition-colors"
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </a>
+              )
+            })}
+            <a
+              href={profile.llmsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg font-mono text-xs text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-elevated)] transition-colors"
+            >
+              <FileText size={15} aria-hidden="true" />
+              <span>llms.txt</span>
+            </a>
           </div>
 
-          <p className="text-slate-500 text-sm text-center">
-            &copy; {currentYear} Cristian Camilo Sabogal López. Todos los derechos reservados.
+          <p className="text-sm text-[var(--color-ink-secondary)] text-center">
+            &copy; {currentYear} {profile.fullName}.
           </p>
 
-          <p className="text-slate-600 text-sm flex items-center gap-1">
-            Hecho con <Heart size={14} className="text-violet-400" /> usando React + Tailwind CSS
+          <p className="font-mono text-xs text-[var(--color-ink-muted)] text-center">
+            React 19 · TypeScript · Tailwind CSS 4
           </p>
         </div>
       </div>
