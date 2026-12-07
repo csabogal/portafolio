@@ -183,7 +183,7 @@ export const projects: Project[] = [
       'Página pública /pagar/:token con copia en 1 toque de llave Bre-B, monto exacto y código QR',
       'Confirmación "Ya pagué" con comprobante y bandeja de conciliación en el Dashboard',
       'Estrategias equitativa (redondeo a $100 COP) y rotativa mensual reordenable',
-      'Tema dual Light/Dark con Theme Toggle API y diseño PWA Mobile-First',
+      'Aplicación Web Progresiva (PWA) instalable en Android e iOS, diseño Mobile-First y tema Light/Dark',
     ],
     gallery: [
       {
