@@ -9,7 +9,7 @@ Portafolio profesional de **Ingeniero de Software & Full Stack Developer**, cons
 
 - **Identidad y Sistema de Diseño (`DESIGN.md`):** Paleta adaptable Light/Dark con **Theme Toggle API** (barrido diagonal mediante `document.startViewTransition()`).
 - **Paleta de Comandos (`⌘K` / `Ctrl+K`):** Navegación rápida por teclado, filtrado de proyectos, cambio de tema, copia de correo y descarga de CV.
-- **Casos de Estudio Interactivos (`<dialog>`):** Galería navegable con imágenes WebP optimizadas, problema real, decisiones arquitectónicas y métricas de impacto para **HAGA+ v2.10**, **Strimo v2.2**, **Pasarela de Pagos Full Stack** y **Agenda de Compensación**.
+- **Casos de Estudio Interactivos (`<dialog>`):** Galería navegable con imágenes WebP optimizadas, problema real, decisiones arquitectónicas y métricas de impacto para **HAGA+ v2.11**, **Strimo v2.2**, **Pasarela de Pagos Full Stack** y **Agenda de Compensación**.
 - **Plataforma Web Moderna & Accesibilidad:** CSS Scroll-Driven Animations en compositor, `<dialog>` nativo, `llms.txt`, JSON-LD `Person`, WCAG AA (`100` en Accessibility, Best Practices y SEO en Lighthouse).
 - **Testing Automatizado:** Suite en **Vitest + Testing Library** validando integridad de datos, privacidad y flujos de UI.
 

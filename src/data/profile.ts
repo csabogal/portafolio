@@ -78,7 +78,7 @@ export const profile = {
       detail: 'Impacto medido en Seguros Alfa con HAGA+',
     },
     {
-      value: '177+',
+      value: '199+',
       label: 'Tests automatizados',
       detail: 'Cobertura real en Pytest y Vitest',
     },
